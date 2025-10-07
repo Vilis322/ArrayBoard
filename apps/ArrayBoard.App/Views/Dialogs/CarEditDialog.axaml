@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:ArrayBoard.App.ViewModels"
+        x:Class="ArrayBoard.App.Views.Dialogs.CarEditDialog"
+        x:DataType="vm:CarEditViewModel"
+        Width="480" Height="340"
+        WindowStartupLocation="CenterOwner"
+        Title="Car Editor">
+
+  <StackPanel Margin="12" Spacing="6">
+    <Grid ColumnDefinitions="120, *" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+      <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Text="Brand:"/>
+      <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Brand}"/>
+
+      <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="Model:"/>
+      <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Model}"/>
+
+      <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Text="Year:"/>
+      <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Year}"/>
+
+      <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Text="Type:"/>
+      <ComboBox Grid.Row="3" Grid.Column="1"
+                ItemsSource="{Binding Types}"
+                SelectedItem="{Binding Type}"/>
+
+      <TextBlock Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Text="Price:"/>
+      <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Price}"/>
+    </Grid>
+
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">
+      <Button Name="OkBtn"  Content="OK" />
+      <Button Name="CancelBtn" Content="Cancel" />
+    </StackPanel>
+  </StackPanel>
+</Window>

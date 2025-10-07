@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Title" xml:space="preserve"><value>ArrayBoard — Cars</value></data>
+  <data name="BtnAdd" xml:space="preserve"><value>Add</value></data>
+  <data name="BtnEdit" xml:space="preserve"><value>Edit</value></data>
+  <data name="BtnRemove" xml:space="preserve"><value>Remove</value></data>
+  <data name="ConfirmDelete" xml:space="preserve"><value>Are you sure you want to delete the selected item?</value></data>
+
+  <data name="ColBrand" xml:space="preserve"><value>Brand</value></data>
+  <data name="ColModel" xml:space="preserve"><value>Model</value></data>
+  <data name="ColYear" xml:space="preserve"><value>Year</value></data>
+  <data name="ColType" xml:space="preserve"><value>Type</value></data>
+  <data name="ColPrice" xml:space="preserve"><value>Price</value></data>
+
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Type to filter...</value></data>
+  <data name="SearchColumn" xml:space="preserve"><value>Filter column:</value></data>
+
+  <data name="DlgTitleAdd" xml:space="preserve"><value>Add Car</value></data>
+  <data name="DlgTitleEdit" xml:space="preserve"><value>Edit Car</value></data>
+  <data name="DlgOk" xml:space="preserve"><value>OK</value></data>
+  <data name="DlgCancel" xml:space="preserve"><value>Cancel</value></data>
+
+  <data name="ValYearRange" xml:space="preserve"><value>Year must be between 1980 and 2035.</value></data>
+  <data name="ValPriceRange" xml:space="preserve"><value>Price must be between 500 and 250000.</value></data>
+</root>

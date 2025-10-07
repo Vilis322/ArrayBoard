@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net9.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+
+        <!-- Avalonia -->
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+        <AvaloniaVersion>11.3.7</AvaloniaVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+        <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+        <PackageReference Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
+        <PackageReference Include="Avalonia.Diagnostics" Version="$(AvaloniaVersion)" Condition="'$(Configuration)'=='Debug'" />
+        <PackageReference Include="Avalonia.Controls.DataGrid" Version="$(AvaloniaVersion)" />
+    </ItemGroup>
+
+    <!-- ВАЖНО: не включаем *.axaml вручную (никаких AvaloniaXaml/AvaloniaResource для *.axaml),
+         т.к. шаблон Avalonia уже подключает их сам и это вызывает дубликаты. -->
+
+    <!-- Допускаем ассеты (иконки и т.п.). Если папки нет — блок можно удалить. -->
+    <ItemGroup>
+        <AvaloniaResource Include="Assets\**" Condition="Exists('Assets')" />
+    </ItemGroup>
+
+</Project>

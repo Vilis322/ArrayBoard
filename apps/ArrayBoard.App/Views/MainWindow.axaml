@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:ArrayBoard.App.ViewModels"
+        xmlns:m="clr-namespace:ArrayBoard.App.Models"
+        x:Class="ArrayBoard.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Width="980" Height="620"
+        WindowStartupLocation="CenterScreen"
+        Title="ArrayBoard — Cars"
+        RequestedThemeVariant="Light">
+
+  <DockPanel>
+    <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="8" Spacing="8">
+      <TextBlock Text="Filter column:" VerticalAlignment="Center"/>
+      <ComboBox Width="160"
+                ItemsSource="{Binding FilterColumns}"
+                SelectedItem="{Binding SelectedColumn}"/>
+      <TextBox Width="300"
+               Watermark="Type to filter..."
+               Text="{Binding SearchText}"/>
+
+      <Button x:Name="AddBtn" Content="Add"/>
+      <Button x:Name="EditBtn" Content="Edit"/>
+      <Button x:Name="RemoveBtn" Content="Remove"/>
+      <Button x:Name="ClearBtn" Content="Clear"/>
+    </StackPanel>
+    
+    <Grid DockPanel.Dock="Top" Margin="8,0,8,0" ColumnDefinitions="60,180,180,80,120,120">
+      <Border Grid.ColumnSpan="6" Background="#f3f3f3" BorderBrush="#ccc" BorderThickness="1"/>
+      <TextBlock Grid.Column="0" Text="Id" Margin="8" FontWeight="Bold"/>
+      <TextBlock Grid.Column="1" Text="Brand" Margin="8" FontWeight="Bold"/>
+      <TextBlock Grid.Column="2" Text="Model" Margin="8" FontWeight="Bold"/>
+      <TextBlock Grid.Column="3" Text="Year" Margin="8" FontWeight="Bold"/>
+      <TextBlock Grid.Column="4" Text="Type" Margin="8" FontWeight="Bold"/>
+      <TextBlock Grid.Column="5" Text="Price" Margin="8" FontWeight="Bold"/>
+    </Grid>
+    
+    <ListBox x:Name="CarsList"
+             ItemsSource="{Binding Cars}"
+             SelectedItem="{Binding Selected}"
+             Margin="8"
+             BorderBrush="#ccc"
+             BorderThickness="1">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="m:Car">
+          <Grid ColumnDefinitions="60,180,180,80,120,120" Height="34">
+            <TextBlock Grid.Column="0" Margin="8,0" VerticalAlignment="Center" Text="{Binding Id}"/>
+            <TextBlock Grid.Column="1" Margin="8,0" VerticalAlignment="Center" Text="{Binding Brand}"/>
+            <TextBlock Grid.Column="2" Margin="8,0" VerticalAlignment="Center" Text="{Binding Model}"/>
+            <TextBlock Grid.Column="3" Margin="8,0" VerticalAlignment="Center" Text="{Binding Year}"/>
+            <TextBlock Grid.Column="4" Margin="8,0" VerticalAlignment="Center" Text="{Binding Type}"/>
+            <TextBlock Grid.Column="5" Margin="8,0" VerticalAlignment="Center" Text="{Binding Price}"/>
+          </Grid>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</Window>
