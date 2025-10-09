@@ -34,9 +34,8 @@ namespace ArrayBoard.App.ViewModels
             Target = target;
             if (target != null)
             {
-                // Snapshot values into VM fields (no direct mutation of Target until Commit).
-                _brand = target.Brand; // strings are immutable in .NET, copy not required
-                _model = target.Model;
+                _brand = string.Copy(target.Brand);
+                _model = string.Copy(target.Model);
                 _year  = target.Year.ToString(CultureInfo.InvariantCulture);
                 _type  = target.Type;
                 _price = target.Price.ToString(CultureInfo.InvariantCulture);
@@ -55,8 +54,7 @@ namespace ArrayBoard.App.ViewModels
         public Car Commit(int newIdIfNeeded)
         {
             var year = int.Parse(Year, CultureInfo.InvariantCulture);
-
-            // BUG #1: Culture-unsafe decimal parsing (will throw on "19,999.99" in some locales).
+            
             var price = decimal.Parse(Price, CultureInfo.InvariantCulture);
 
             if (Target == null)

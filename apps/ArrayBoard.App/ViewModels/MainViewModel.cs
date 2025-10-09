@@ -97,8 +97,7 @@ namespace ArrayBoard.App.ViewModels
         private void OnRemove()
         {
             if (Selected == null) return;
-
-            // BUG #2 origin: Removing while filtered doesn't rebuild the _source consistently.
+            
             _cars.Remove(Selected);
             _source = _cars.ToArray(); // naive resync; can lead to index mismatch with filtered views.
             Selected = null;

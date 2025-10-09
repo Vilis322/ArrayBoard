@@ -37,7 +37,7 @@ namespace ArrayBoard.App.Views.Dialogs
 
         private void OnCancel(object? sender, RoutedEventArgs e)
         {
-            // Cancel: just close with false; VM uses snapshot and Commit-only mutation (see bug #3 notes).
+            // Cancel: just close with false; VM uses snapshot and Commit-only mutation.
             Close(false);
         }
 
