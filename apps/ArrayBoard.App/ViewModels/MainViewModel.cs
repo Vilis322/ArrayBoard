@@ -98,8 +98,10 @@ namespace ArrayBoard.App.ViewModels
         {
             if (Selected == null) return;
             
-            _cars.Remove(Selected);
-            _source = _cars.ToArray(); // naive resync; can lead to index mismatch with filtered views.
+            var id = Selected.Id;
+            _source = _source.Where(c => c.Id != id).ToArray();
+
+            Cars = new System.Collections.ObjectModel.ObservableCollection<Car>(_source);
             Selected = null;
         }
 

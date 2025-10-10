@@ -34,8 +34,8 @@ namespace ArrayBoard.App.ViewModels
             Target = target;
             if (target != null)
             {
-                _brand = string.Copy(target.Brand);
-                _model = string.Copy(target.Model);
+                _brand = target.Brand;
+                _model = target.Model;
                 _year  = target.Year.ToString(CultureInfo.InvariantCulture);
                 _type  = target.Type;
                 _price = target.Price.ToString(CultureInfo.InvariantCulture);
@@ -55,7 +55,10 @@ namespace ArrayBoard.App.ViewModels
         {
             var year = int.Parse(Year, CultureInfo.InvariantCulture);
             
-            var price = decimal.Parse(Price, CultureInfo.InvariantCulture);
+            if (!decimal.TryParse(Price, NumberStyles.Number, CultureInfo.CurrentCulture, out var price) && !decimal.TryParse(Price, NumberStyles.Number, CultureInfo.InvariantCulture, out price))
+            {
+                throw new FormatException("Invalid price format.");
+            }
 
             if (Target == null)
             {
